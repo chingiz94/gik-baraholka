@@ -20,4 +20,7 @@ Route::middleware(['auth', EnsureModerator::class])->group(function () {
     Route::get('/adverts', [AdvertController::class, 'index'])->name('adverts.index');
     Route::get('/adverts/{advert}', [AdvertController::class, 'show'])->name('adverts.show')->whereNumber('advert');
     Route::post('/adverts/{advert}/status', [AdvertController::class, 'status'])->name('adverts.status');
+    Route::post('/adverts/{advert}/services', [AdvertController::class, 'enable'])->name('adverts.services.enable');
+    Route::post('/adverts/{advert}/services/{service}/disable', [AdvertController::class, 'disable'])
+        ->name('adverts.services.disable')->scopeBindings();
 });
