@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdvertController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureModerator;
@@ -13,7 +14,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', EnsureModerator::class])->group(function () {
-    Route::get('/', fn () => response()->noContent())->name('home');
+    Route::get('/', DashboardController::class)->name('home');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('users', UserController::class)->only('index', 'show');
