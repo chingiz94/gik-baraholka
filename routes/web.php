@@ -19,4 +19,5 @@ Route::middleware(['auth', EnsureModerator::class])->group(function () {
     Route::resource('users', UserController::class)->only('index', 'show');
     Route::get('/adverts', [AdvertController::class, 'index'])->name('adverts.index');
     Route::get('/adverts/{advert}', [AdvertController::class, 'show'])->name('adverts.show')->whereNumber('advert');
+    Route::post('/adverts/{advert}/status', [AdvertController::class, 'status'])->name('adverts.status');
 });
