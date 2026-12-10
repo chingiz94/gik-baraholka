@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdvertController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\UserController;
@@ -16,4 +17,6 @@ Route::middleware(['auth', EnsureModerator::class])->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('users', UserController::class)->only('index', 'show');
+    Route::get('/adverts', [AdvertController::class, 'index'])->name('adverts.index');
+    Route::get('/adverts/{advert}', [AdvertController::class, 'show'])->name('adverts.show')->whereNumber('advert');
 });
