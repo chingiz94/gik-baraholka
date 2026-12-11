@@ -7,8 +7,7 @@
     </aside>
     <section class="login-area" aria-labelledby="login-title">
         <div class="login-card">
-            <div class="eyebrow">Панель модерации</div>
-            <h1 id="login-title">Вход</h1>
+            <h1 id="login-title">Вход в админку</h1>
             <p class="muted">Введите телефон или email и пароль.</p>
             @if($errors->any())
                 <div class="notice error" role="alert">{{ $errors->first() }}</div>

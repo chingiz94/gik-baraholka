@@ -1,16 +1,15 @@
 @extends('layout')
 @section('title', 'Обзор')
 @section('content')
-<div class="page-heading">
-    <div>
-        <div class="eyebrow">Панель модерации</div>
-        <h1>Обзор</h1>
-        <p class="muted">Вы вошли как {{ auth()->user()->name }}.</p>
+<div class="page-heading"><h1>Обзор</h1></div>
+<section class="queue-hero" aria-labelledby="queue-heading">
+    <div class="hero-copy">
+        <h2 id="queue-heading">Очередь<br>модерации</h2>
+        <a class="button primary" href="{{ route('adverts.index', ['status' => [\App\Enums\AdvertStatus::Moderation->value]]) }}">
+            К модерации <span aria-hidden="true">→</span>
+        </a>
     </div>
-    <a class="button primary" href="{{ route('adverts.index', ['status' => [\App\Enums\AdvertStatus::Moderation->value]]) }}">
-        К модерации <span aria-hidden="true">→</span>
-    </a>
-</div>
+</section>
 <div class="stats-grid">
     @foreach(\App\Enums\AdvertStatus::cases() as $status)
         <a class="stat-card stat-{{ $status->value }}" href="{{ route('adverts.index', ['status' => [$status->value]]) }}">

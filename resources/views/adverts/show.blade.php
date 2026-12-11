@@ -30,6 +30,36 @@
         @endif
     </section>
     <div class="detail-sidebar">
+        <section class="panel detail-panel moderation-panel">
+            <h2>Решение по объявлению</h2>
+            @forelse($advert->status->transitions() as $target)
+                @if($target === \App\Enums\AdvertStatus::Published && !$advert->permitsFreePublication())
+                    <p class="notice warning">Объявление с нулевой ценой можно опубликовать в категории «Отдам даром» или её подкатегории.</p>
+                @else
+                    @if($target === \App\Enums\AdvertStatus::Declined)
+                        <details class="decline-panel">
+                            <summary class="button danger">Отклонить</summary>
+                    @endif
+                    <form class="stacked-form status-form" method="post" action="{{ route('adverts.status', $advert) }}">
+                        @csrf
+                        <input type="hidden" name="expected_status" value="{{ $advert->status->value }}">
+                        <input type="hidden" name="status" value="{{ $target->value }}">
+                        @if($target === \App\Enums\AdvertStatus::Declined)
+                            <label for="reason">Причина отклонения</label>
+                            <textarea id="reason" name="reason" maxlength="3000" rows="3" required
+                                @if($advert->status === \App\Enums\AdvertStatus::Moderation) minlength="10" placeholder="Не менее 10 символов" @endif></textarea>
+                        @endif
+                        <button class="button {{ $target === \App\Enums\AdvertStatus::Published ? 'primary' : 'danger' }}" type="submit">
+                            {{ $target === \App\Enums\AdvertStatus::Published ? 'Опубликовать' : 'Подтвердить отклонение' }}
+                        </button>
+                    </form>
+                    @if($target === \App\Enums\AdvertStatus::Declined)
+                        </details>
+                    @endif
+                @endif
+            @empty<p class="muted">Доступных переходов нет.</p>@endforelse
+            <a class="queue-return" href="{{ route('adverts.index', ['status' => [\App\Enums\AdvertStatus::Moderation->value]]) }}">К очереди модерации →</a>
+        </section>
         <section class="panel detail-panel">
             <h2>Автор</h2>
             <a class="cell-link author-link" href="{{ route('users.show', $advert->author) }}">{{ $advert->author->name }}</a>
@@ -41,28 +71,6 @@
                     <dt>{{ $status->label() }}</dt><dd>{{ $counts[$status->value] }}</dd>
                 @endforeach
             </dl>
-        </section>
-        <section class="panel detail-panel">
-            <h2>Смена статуса</h2>
-            @forelse($advert->status->transitions() as $target)
-                @if($target === \App\Enums\AdvertStatus::Published && !$advert->permitsFreePublication())
-                    <p class="notice warning">Объявление с нулевой ценой можно опубликовать в категории «Отдам даром» или её подкатегории.</p>
-                @else
-                    <form class="stacked-form status-form" method="post" action="{{ route('adverts.status', $advert) }}">
-                        @csrf
-                        <input type="hidden" name="expected_status" value="{{ $advert->status->value }}">
-                        <input type="hidden" name="status" value="{{ $target->value }}">
-                        @if($target === \App\Enums\AdvertStatus::Declined)
-                            <label for="reason">Причина отклонения</label>
-                            <textarea id="reason" name="reason" maxlength="3000" rows="3" required
-                                @if($advert->status === \App\Enums\AdvertStatus::Moderation) minlength="10" placeholder="Не менее 10 символов" @endif></textarea>
-                        @endif
-                        <button class="button {{ $target === \App\Enums\AdvertStatus::Published ? 'primary' : 'danger' }}" type="submit">
-                            {{ $target === \App\Enums\AdvertStatus::Published ? 'Опубликовать' : 'Отклонить' }}
-                        </button>
-                    </form>
-                @endif
-            @empty<p class="muted">Доступных переходов нет.</p>@endforelse
         </section>
     </div>
 </div>
